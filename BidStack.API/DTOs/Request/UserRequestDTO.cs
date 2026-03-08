@@ -1,3 +1,4 @@
+
 ﻿namespace BidStack.API.DTOs.Request
 {
     public class UserRequestDTO
@@ -8,3 +9,4 @@
         public string? Phonenumber { get; set; } = string.Empty;
     }
 }
+

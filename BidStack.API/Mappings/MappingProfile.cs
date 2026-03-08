@@ -9,7 +9,7 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-        // Team mappings
+        // user mappings
         CreateMap<UserRequestDTO, User>();
         CreateMap<User, UserResponseDTO>();
     }

@@ -13,7 +13,7 @@ namespace BidStack.Domain.Entities
 
         public string PasswordHash { get; set; } = string.Empty;
 
-        public string? PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; } 
 
         public bool IsActive { get; set; } = true;
 
