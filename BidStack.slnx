@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BidStack.API/BidStack.API.csproj" />
+  <Project Path="BidStack.DataAccess/BidStack.DataAccess.csproj" />
+  <Project Path="BidStack.Domain/BidStack.Domain.csproj" />
+</Solution>
