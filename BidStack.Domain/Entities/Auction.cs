@@ -9,9 +9,11 @@ namespace BidStack.Domain.Entities
     {
         // Producto que se subasta
         public int ProductId { get; set; }
+        public Product Product { get; set; } = null!;
 
         // Usuario vendedor
         public int SellerId { get; set; }
+        public User Seller { get; set; } = null!;
 
         // Precio inicial
         public decimal StartingPrice { get; set; }
@@ -39,5 +41,12 @@ namespace BidStack.Domain.Entities
 
         // Indica si la subasta sigue activa
         public bool IsActive { get; set; } = true;
+
+        //---Relación con Payment---
+        public int PaymentId { get; set; }
+        public Payment Payment { get; set; } = null!;
+
+        //Relación con bid
+        public ICollection<Bid>? Bids { get; set; } = new List<Bid>();
     }
 }

@@ -18,11 +18,13 @@ namespace BidStack.Domain.Entities
 
         // Relación con usuario vendedor
         public int SellerId { get; set; }
+        public User Seller { get; set; } = null!;
 
-        public User? Seller { get; set; }
 
         // Relación con subasta
         public Auction? Auction { get; set; }
+
+        //
     }
 }
 
