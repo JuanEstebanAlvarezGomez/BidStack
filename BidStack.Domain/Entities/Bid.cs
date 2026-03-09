@@ -17,5 +17,8 @@ namespace BidStack.Domain.Entities
         public decimal Amount { get; set; }
 
         public DateTime BidTime { get; set; } = DateTime.UtcNow;
+
+        public int PaymentId { get; set; }
+        public Payment Payment { get; set; } = null!;
     }
 }
