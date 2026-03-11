@@ -6,8 +6,8 @@ namespace BidStack.Domain.Enums
 {
     public enum AuctionStatus
     {
-        Active,
-        Finished,
-        Cancelled
+        Active = 0,
+        Finished = 1,
+        Cancelled = 2,
     }
 }
