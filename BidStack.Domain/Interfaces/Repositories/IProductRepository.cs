@@ -1,4 +1,5 @@
 ﻿using BidStack.Domain.Entities;
+using BidStack.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -13,7 +14,9 @@ namespace BidStack.Domain.Interfaces.Repositories
         Task<IEnumerable<Product>> GetByUserAsync(int UserID);
 
         Task<Product?> GetByProductNameAsync(string Name);
-        Task<Product?> GetByProductIdAsync(int id);
+
+        Task<IEnumerable<Product>> GetByProductCategoryAsync(ProductCategory CategoryID);
+
     }
 }
 

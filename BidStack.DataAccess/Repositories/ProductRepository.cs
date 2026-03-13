@@ -1,5 +1,6 @@
 ﻿using BidStack.DataAccess.Context;
 using BidStack.Domain.Entities;
+using BidStack.Domain.Enums;
 using BidStack.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -61,12 +62,18 @@ namespace BidStack.DataAccess.Repositories
 
             return await _dbSet
 
-           // .Include(p => p.Id)
+            // .Include(p => p.Id)
 
             .FirstOrDefaultAsync(p => p.Id == ID);
 
         }
 
+
+        public async Task<IEnumerable<Product>> GetByProductCategoryAsync(ProductCategory CategoryID)
+        {
+            return await _dbSet
+            .Where(p => p.Category == CategoryID)
+            .ToListAsync();
+        }
     }
 }
-
