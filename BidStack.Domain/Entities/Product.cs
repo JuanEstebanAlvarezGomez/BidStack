@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BidStack.Domain.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -12,7 +13,7 @@ namespace BidStack.Domain.Entities
 
         public decimal BasePrice { get; set; }
 
-        public string? Category { get; set; }
+        public ProductCategory Category { get; set; }
 
         public string? ImageUrl { get; set; }
 
