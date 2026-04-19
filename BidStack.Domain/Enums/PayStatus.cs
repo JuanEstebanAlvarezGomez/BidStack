@@ -6,9 +6,9 @@ namespace BidStack.Domain.Enums
 {
     public enum PayStatus
     {
-        Pending,
-        Completed,
-        Failed,
-        Refunded
+        Pending = 0,
+        Completed = 1,
+        Failed = 2,
+        Refunded = 3,   
     }
 }
