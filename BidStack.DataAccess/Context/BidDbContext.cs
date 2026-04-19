@@ -46,7 +46,7 @@ public class BidDbContext : DbContext
                 .HasForeignKey(p => p.SellerId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Índice único compuesto: número de camiseta único por equipo
+            
             entity.HasIndex(p => new { p.SellerId, p.Id })
             .IsUnique();
 

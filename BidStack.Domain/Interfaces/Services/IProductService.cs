@@ -4,13 +4,15 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
 using BidStack.Domain.Enums;    
+using BidStack.Domain.Interfaces.Repositories;
+
 
 namespace BidStack.Domain.Interfaces.Services
 {
     public interface IProductService
     {
         Task<IEnumerable<Product>> GetAllAsync();
-        Task<IEnumerable<Product>> GetByUserAsync(int UserID);
+        Task<IEnumerable<Product>> GetByUserAsync(int UserId);
 
         Task<Product?> GetByProductNameAsync(string Name);
 

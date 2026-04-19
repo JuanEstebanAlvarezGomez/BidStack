@@ -12,5 +12,9 @@ public class MappingProfile : Profile
         // user mappings
         CreateMap<UserRequestDTO, User>();
         CreateMap<User, UserResponseDTO>();
+        
+        // product mappings
+        CreateMap<ProductRequestDTO, Product>();
+        CreateMap<Product, ProductResponseDTO>();  
     }
 }

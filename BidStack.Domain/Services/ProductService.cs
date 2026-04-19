@@ -32,20 +32,18 @@ namespace BidStack.Domain.Services
             return createdProduct;
         }
 
-        public async Task<Product> GetByIdAsync(int ID)
+        public async Task<Product?> GetByIdAsync(int ID)
         {
-            var exists = await _productRepository.ExistsAsync(ID);
-            if (exists)
+            var product = await _productRepository.GetByIdAsync(ID);
+            if (product == null)
             {
                 _logger.LogWarning("Product with ID: {ProductId} not found", ID);
-                throw new KeyNotFoundException($"Product with ID {ID} not found.");
+                return null;
             }
-                _logger.LogInformation("Retrieving product with ID: {ProductId}", ID);
-            var product = await _productRepository.GetByIdAsync(ID);
-            _logger.LogInformation("Product retrieved: {ProductName}", product.Name);
             return product;
 
         }
+
         public async Task<IEnumerable<Product>> GetAllAsync()
         {
             _logger.LogInformation("Retrieving all products");
@@ -99,15 +97,24 @@ namespace BidStack.Domain.Services
         //investigar.
         public async Task<Product?> GetByProductNameAsync(string Name)
         {
-            _logger.LogInformation("Retrieving product with name: {ProductName}", Name);
             var product = await _productRepository.GetByProductNameAsync(Name);
-            _logger.LogInformation("Product retrieved: {ProductName}", product?.Name ?? "Not Found");
+            if (product == null)
+            {
+                _logger.LogWarning("Product with name: {ProductName} not found", Name);
+                throw new KeyNotFoundException($"Product with name {Name} not found.");
+            }
             return product;
         }
 
         public Task<IEnumerable<Product>> GetByProductCategoryAsync(ProductCategory CategoryID)
         {
-            throw new NotImplementedException();
+            var products = _productRepository.GetByProductCategoryAsync(CategoryID);
+            if (products == null)
+            {
+                _logger.LogWarning("No products found for category: {CategoryId}", CategoryID);
+                throw new KeyNotFoundException($"No products found for category {CategoryID}.");
+            } return products;
+
         }
     }
 }
